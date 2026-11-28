@@ -245,6 +245,7 @@
     animation-name:roomDriftSign;
     animation-duration:12.5s;
     animation-delay:-5.2s;
+    transform-origin:50% 12%;
     -webkit-mask-image:
       linear-gradient(to right, rgba(0,0,0,0), #000 9%, #000 91%, rgba(0,0,0,0)),
       linear-gradient(to bottom, rgba(0,0,0,0), #000 7%, #000 94%, rgba(0,0,0,0));
@@ -259,7 +260,7 @@
   .b-proposal{animation-duration:9.4s;animation-delay:-.6s}
   @keyframes roomDriftBub{from{transform:translateY(-9px) rotate(-.7deg)}to{transform:translateY(9px) rotate(.7deg)}}
   @keyframes roomDriftGirl{from{transform:translateY(-7px)}to{transform:translateY(1px)}}
-  @keyframes roomDriftSign{from{transform:translateY(-5px)}to{transform:translateY(3px)}}
+  @keyframes roomDriftSign{from{transform:translateY(-8px) rotate(-.6deg)}to{transform:translateY(8px) rotate(.6deg)}}
   @media (prefers-reduced-motion: reduce){
     .room-drift{animation:none}
   }
