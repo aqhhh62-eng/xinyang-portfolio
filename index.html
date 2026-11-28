@@ -1017,6 +1017,79 @@
     mask-image:radial-gradient(ellipse 100% 100% at 100% 100%, #000 68%, transparent 100%);
   }
 
+  /* ---------- 背景音乐小插件（默认右下角，可拖动） ---------- */
+  .mini-player{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:80;
+    width:174px;
+    padding:11px 12px 9px;
+    display:grid;
+    grid-template-columns:38px 1fr;
+    grid-template-areas:"disc meta" "bar bar" "btn btn";
+    align-items:center;
+    gap:9px 10px;
+    border-radius:16px;
+    background:rgba(255,252,246,.9);
+    border:1px solid rgba(198,170,158,.32);
+    box-shadow:0 14px 34px rgba(120,98,86,.22),0 2px 6px rgba(120,98,86,.08);
+    -webkit-backdrop-filter:blur(12px) saturate(1.05);
+    backdrop-filter:blur(12px) saturate(1.05);
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    font-family:'Inter',Georgia,serif;
+  }
+  .mini-player.dragging{cursor:grabbing;box-shadow:0 18px 40px rgba(120,98,86,.28)}
+  .mp-disc{
+    grid-area:disc;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #2b2721 0 26%, #16130f 27% 100%);
+    display:grid;
+    place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 8px rgba(60,44,36,.28);
+    animation:mpSpin 9s linear infinite;
+    animation-play-state:paused;
+  }
+  .mini-player.playing .mp-disc{animation-play-state:running}
+  .mp-disc svg{filter:drop-shadow(0 0 5px rgba(243,169,196,.45))}
+  .mp-meta{grid-area:meta;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .mp-title{font-size:10px;letter-spacing:.16em;color:#453d31;text-transform:uppercase}
+  .mp-time{display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.08em;color:rgba(69,61,49,.55);font-variant-numeric:tabular-nums}
+  .mp-bar{grid-area:bar;height:4px;border-radius:2px;background:rgba(69,61,49,.14);overflow:hidden}
+  .mp-bar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#f0a8c2,#e46d9c);transition:width .3s linear}
+  .mp-toggle{
+    grid-area:btn;
+    justify-self:center;
+    width:28px;
+    height:28px;
+    border:0;
+    border-radius:50%;
+    background:#1b1813;
+    color:#fffdf6;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(40,30,24,.28);
+    transition:transform .2s ease,background .2s ease;
+  }
+  .mp-toggle:hover{background:#2b261f;transform:scale(1.06)}
+  .mp-toggle:active{transform:scale(.94)}
+  .mp-ico{display:flex;gap:3px;align-items:center;justify-content:center}
+  .mp-ico i{display:block;width:2.5px;height:9px;border-radius:1px;background:currentColor}
+  .mp-play{display:none;width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+  .mini-player.playing .mp-ico{display:flex}
+  .mini-player:not(.playing) .mp-ico{display:none}
+  .mini-player:not(.playing) .mp-play{display:block}
+  @keyframes mpSpin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){
+    .mp-disc{animation:none}
+  }
+
   @media (prefers-reduced-motion: reduce){
     #gate:not(.entering) .zoom.idle{animation:none}
     .glow{animation:none;opacity:.6}
@@ -1289,6 +1362,21 @@
 
   <!-- 白光蒙层 -->
   <div class="white" id="white"></div>
+
+  <!-- 背景音乐插件：默认右下角，可拖动，中间按钮暂停/播放 -->
+  <audio id="bgm" src="assets/bgm.m4a" loop preload="auto"></audio>
+  <div class="mini-player" id="miniPlayer" role="group" aria-label="Music player">
+    <div class="mp-disc" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21s-7.6-4.7-9.7-9.2C.8 8.2 2.5 4.8 5.9 4.1c1.9-.4 3.8.4 5.1 2 1.3-1.6 3.2-2.4 5.1-2 3.4.7 5.1 4.1 3.6 7.7C19.6 16.3 12 21 12 21z" fill="#f3a9c4"/></svg></div>
+    <div class="mp-meta">
+      <p class="mp-title">Music Player</p>
+      <p class="mp-time"><span id="mpCur">0:00</span><span id="mpDur">2:01</span></p>
+    </div>
+    <div class="mp-bar" aria-hidden="true"><i id="mpFill"></i></div>
+    <button class="mp-toggle" id="mpToggle" type="button" aria-label="Play music" aria-pressed="false">
+      <span class="mp-ico"><i></i><i></i></span>
+      <span class="mp-play"></span>
+    </button>
+  </div>
 
 <script src="assets/lib/gsap.min.js"></script>
 <script>
@@ -2143,6 +2231,106 @@
   // 预加载房间图，转场不空窗
   const pre = new Image();
   pre.src = 'assets/room.webp';
+
+  /* ---------- 背景音乐插件 ---------- */
+  (function () {
+    const audio = document.getElementById('bgm');
+    const player = document.getElementById('miniPlayer');
+    const toggle = document.getElementById('mpToggle');
+    const fill = document.getElementById('mpFill');
+    const curEl = document.getElementById('mpCur');
+    const durEl = document.getElementById('mpDur');
+    if (!audio || !player) return;
+
+    function fmt(s) {
+      if (!isFinite(s) || s < 0) s = 0;
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    }
+
+    function render() {
+      const playing = !audio.paused;
+      player.classList.toggle('playing', playing);
+      toggle.setAttribute('aria-pressed', String(playing));
+      toggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+    }
+
+    audio.addEventListener('play', render);
+    audio.addEventListener('pause', render);
+    audio.addEventListener('loadedmetadata', function () { durEl.textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', function () {
+      if (!audio.duration) return;
+      fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+      curEl.textContent = fmt(audio.currentTime);
+    });
+
+    function play() {
+      const p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (audio.paused) play(); else audio.pause();
+    });
+
+    // 浏览器禁止自动播放时，在第一次交互后开始播放
+    play();
+    window.addEventListener('pointerdown', play, { once: true, passive: true });
+    window.addEventListener('keydown', play, { once: true });
+
+    // 拖动：限制在视口内，位置记到本地
+    let drag = false, moved = false, sx = 0, sy = 0, ox = 0, oy = 0;
+
+    function place(left, top) {
+      const w = player.offsetWidth, h = player.offsetHeight;
+      const x = Math.min(Math.max(8, left), window.innerWidth - w - 8);
+      const y = Math.min(Math.max(8, top), window.innerHeight - h - 8);
+      player.style.left = x + 'px';
+      player.style.top = y + 'px';
+      player.style.right = 'auto';
+      player.style.bottom = 'auto';
+    }
+
+    player.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.mp-toggle')) return;
+      const r = player.getBoundingClientRect();
+      drag = true; moved = false;
+      sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+      player.classList.add('dragging');
+      try { player.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    player.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+      place(ox + dx, oy + dy);
+    });
+    function endDrag() {
+      if (!drag) return;
+      drag = false;
+      player.classList.remove('dragging');
+      if (moved) {
+        try {
+          localStorage.setItem('xy-bgm-pos', JSON.stringify({
+            left: parseFloat(player.style.left),
+            top: parseFloat(player.style.top)
+          }));
+        } catch (err) {}
+      }
+    }
+    player.addEventListener('pointerup', endDrag);
+    player.addEventListener('pointercancel', endDrag);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('xy-bgm-pos') || 'null');
+      if (saved && isFinite(saved.left) && isFinite(saved.top)) place(saved.left, saved.top);
+    } catch (err) {}
+    window.addEventListener('resize', function () {
+      if (player.style.left) place(parseFloat(player.style.left), parseFloat(player.style.top));
+    });
+
+    render();
+  })();
 })();
 </script>
 </body>
