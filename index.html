@@ -833,53 +833,44 @@
     max-width:46ch;
   }
 
-  /* 十张风景：编号 + 小图 + 说明 */
-  .pr-plates{list-style:none;margin-top:clamp(10px,2.4vh,22px)}
-  .pr-plate{
-    display:grid;
-    grid-template-columns:clamp(30px,3.4vw,50px) clamp(92px,12.5vw,178px) minmax(0,1fr);
-    gap:clamp(14px,2.4vw,34px);
-    align-items:center;
-    padding:clamp(16px,2.8vh,28px) 0;
-    border-top:1px solid rgba(27,26,23,.12);
+  /* 论文正文：A4 页面逐页平铺 */
+  .pr-doc{
+    margin:clamp(20px,3.4vh,38px) auto 0;
+    max-width:min(100%,860px);
   }
-  .pr-plate:last-child{border-bottom:1px solid rgba(27,26,23,.12)}
-  .pr-no{
-    align-self:start;
-    padding-top:2px;
-    font-size:clamp(9px,1vw,11px);
-    letter-spacing:.18em;
-    color:rgba(27,26,23,.4);
-  }
-  .pr-plate img{
-    display:block;width:100%;
-    aspect-ratio:4/3;
-    object-fit:cover;
-    border-radius:2px;
-    transition:transform .7s cubic-bezier(.2,.6,.2,1);
-  }
-  .pr-plate:hover img{transform:scale(1.04)}
-  .pr-plate-body h3{
-    font-family:'Cormorant Garamond',Georgia,"Times New Roman",serif;
-    font-weight:500;
-    font-size:clamp(19px,2.3vw,31px);
-    line-height:1.1;
-    letter-spacing:.005em;
-  }
-  .pr-plate-body h3 em{
-    font-style:normal;
+  .pr-doc-head{
+    display:flex;justify-content:space-between;gap:18px;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(27,26,23,.12);
     font-size:clamp(8px,1vw,10px);
-    letter-spacing:.2em;text-transform:uppercase;
-    color:rgba(27,26,23,.42);
-    margin-left:clamp(8px,1.2vw,16px);
-    vertical-align:middle;
+    letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(27,26,23,.45);
   }
-  .pr-plate-body p{
-    margin-top:7px;
-    font-size:clamp(11px,1.2vw,13.5px);
-    line-height:1.8;
-    color:rgba(27,26,23,.66);
-    max-width:58ch;
+  .pr-doc-page{
+    margin:clamp(14px,2.4vh,24px) 0 0;
+    background:#fff;
+    box-shadow:0 1px 2px rgba(27,26,23,.06),0 16px 44px rgba(27,26,23,.08);
+    overflow:hidden;
+  }
+  .pr-doc-page img{display:block;width:100%;height:auto}
+  .pr-doc-dl{
+    margin-top:clamp(16px,2.6vh,26px);
+    font-size:clamp(9px,1vw,11px);
+    letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(27,26,23,.55);
+  }
+  .pr-doc-dl a{
+    color:inherit;text-decoration:none;
+    padding-bottom:2px;
+    border-bottom:1px solid rgba(27,26,23,.3);
+    transition:opacity .3s ease;
+  }
+  .pr-doc-dl a:hover{opacity:.5}
+  .pr-meta{
+    margin-top:14px;
+    font-size:clamp(8px,1vw,10px);
+    letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(27,26,23,.4);
   }
 
   .pr-foot{
@@ -954,9 +945,7 @@
 
   @media (max-width:860px){
     .pr-bloom-wrap{width:78vw}
-    .pr-plate{grid-template-columns:34px minmax(0,1fr);gap:12px 14px;align-items:start}
-    .pr-plate img{grid-column:2;max-width:240px}
-    .pr-plate-body{grid-column:2}
+    .pr-doc{max-width:none}
     .pr-foot{flex-direction:column;gap:8px}
   }
 
@@ -1221,97 +1210,31 @@
         <div class="pr-hero">
           <p class="pr-kicker pr-reveal">Study Proposal</p>
           <div class="pr-marquee pr-reveal" aria-hidden="true">
-            <div class="pr-track" id="prTrackA"><span>Ten landscapes — Still water — Field notes — Quiet horizons — </span><span>Ten landscapes — Still water — Field notes — Quiet horizons — </span></div>
+            <div class="pr-track" id="prTrackA"><span>Gen Z — Secondhand luxury — Brand value — Circular consumption — </span><span>Gen Z — Secondhand luxury — Brand value — Circular consumption — </span></div>
           </div>
 
           <header class="pr-head pr-reveal">
-            <h1 class="pr-h1">Field notes.</h1>
-            <p class="pr-lead">Ten landscapes photographed between first light and last light. Nothing staged, nothing added — only weather, distance and the time it takes to stand still.</p>
+            <h1 class="pr-h1">Luxury Consumption Among Chinese Gen Z Women</h1>
+            <p class="pr-lead">Motivations for secondhand purchases and differences in brand value identification across channels — a mixed-method study of why new products at retail counters hold less appeal, and how boutiques and secondhand channels shape the way these consumers identify with a brand.</p>
+            <p class="pr-meta">Xinyang Yue · Strategic Fashion Management, LCF · 2026</p>
           </header>
         </div>
 
-        <ol class="pr-plates">
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">01</span>
-            <img src="assets/proposal-hero.webp" alt="Lakes and distant mountains in morning mist">
-            <div class="pr-plate-body">
-              <h3>Still Water <em>Lake · Dawn</em></h3>
-              <p>Fog resting on the surface before the light arrives; the water reads like paper.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">02</span>
-            <img src="assets/proposal-02.webp" alt="Pine forest in morning mist">
-            <div class="pr-plate-body">
-              <h3>Pines <em>Forest · Fog</em></h3>
-              <p>A stand of firs holding mist between the trunks — texture without detail.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">03</span>
-            <img src="assets/proposal-03.webp" alt="Sand dunes at dusk">
-            <div class="pr-plate-body">
-              <h3>Dune <em>Desert · Dusk</em></h3>
-              <p>Wind draws one long curve; almost no shadow, almost no sense of scale.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">04</span>
-            <img src="assets/proposal-04.webp" alt="Coastline at blue hour">
-            <div class="pr-plate-body">
-              <h3>Coastline <em>Atlantic · Blue hour</em></h3>
-              <p>A long exposure flattens the sea into a single soft band of blue.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">05</span>
-            <img src="assets/proposal-05.webp" alt="Layered mountains in morning mist">
-            <div class="pr-plate-body">
-              <h3>Ridges <em>Prealps · Sunrise</em></h3>
-              <p>Layer after layer of hills, each one paler than the one in front of it.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">06</span>
-            <img src="assets/proposal-06.webp" alt="A lone tree on a snowfield">
-            <div class="pr-plate-body">
-              <h3>Field <em>Snow · Winter</em></h3>
-              <p>One bare tree in an empty field: the quietest composition winter offers.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">07</span>
-            <img src="assets/proposal-07.webp" alt="Sea horizon at noon">
-            <div class="pr-plate-body">
-              <h3>Open Sea <em>North Sea · Noon</em></h3>
-              <p>Water and sky meet in the same colour; the horizon almost disappears.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">08</span>
-            <img src="assets/proposal-08.webp" alt="Birch forest in fog">
-            <div class="pr-plate-body">
-              <h3>Birch <em>Forest · Haze</em></h3>
-              <p>White trunks dissolving into white air — closer to drawing than photography.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">09</span>
-            <img src="assets/proposal-09.webp" alt="Aerial shallows and surf lines">
-            <div class="pr-plate-body">
-              <h3>Shoreline <em>Aerial · Midday</em></h3>
-              <p>Foam traces a thin line where pale sand meets pale water.</p>
-            </div>
-          </li>
-          <li class="pr-plate pr-reveal">
-            <span class="pr-no">10</span>
-            <img src="assets/proposal-10.webp" alt="Layered ridges at dusk">
-            <div class="pr-plate-body">
-              <h3>Dusk <em>Mountains · Evening</em></h3>
-              <p>Ridges fold into violet as the light leaves the valley.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="pr-doc pr-reveal">
+          <div class="pr-doc-head">
+            <span>Study Proposal — Xinyang Yue</span>
+            <span>2 pages · 2026</span>
+          </div>
+          <figure class="pr-doc-page">
+            <img src="assets/proposal/page-01.webp" alt="Study proposal page 1 — Rationale, and Aims and Objectives">
+          </figure>
+          <figure class="pr-doc-page">
+            <img src="assets/proposal/page-02.webp" alt="Study proposal page 2 — Research Methodology, Contributions and Implications, Plan, References" loading="lazy">
+          </figure>
+          <p class="pr-doc-dl">
+            <a href="assets/proposal/study-proposal.pdf" target="_blank" rel="noopener">Open the full proposal (PDF)</a>
+          </p>
+        </div>
 
         <footer class="pr-foot pr-reveal">
           <span>Contact — lov_1017@qq.com</span>
