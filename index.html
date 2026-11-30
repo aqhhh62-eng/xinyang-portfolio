@@ -40,12 +40,12 @@
 
   .screen{position:fixed;inset:0;overflow:hidden}
 
-  /* 用 16:9 画框完整显示作品，画框外的空白由虚化背景延展填满 */
+  /* 用 16:9 画框完整显示作品；画框按窗口比例放大，始终铺满屏幕 */
   .frame{
     position:absolute;
     top:50%;
     left:50%;
-    transform:translate(-50%,-50%);
+    transform:translate(-50%,-50%) scale(var(--cover,1));
     width:min(100vw, calc(100vh * 1672 / 941));
     height:min(100vh, calc(100vw * 941 / 1672));
     overflow:hidden;
@@ -1286,6 +1286,17 @@
 
   /* ---------- 提示：门口常驻显示 ---------- */
   hint.classList.add('in');
+
+  /* ---------- 画框铺满窗口：窗口不是 16:9 时放大画框，不留白边 ---------- */
+  const frameEls = document.querySelectorAll('.frame');
+  function fitFrames() {
+    frameEls.forEach(function (f) {
+      const w = f.offsetWidth || 1, h = f.offsetHeight || 1;
+      f.style.setProperty('--cover', Math.max(innerWidth / w, innerHeight / h).toFixed(4));
+    });
+  }
+  addEventListener('resize', fitFrames);
+  fitFrames();
 
   /* ---------- 房间里的轻微视差 ---------- */
   const roomParallax = room.querySelector('.parallax');
