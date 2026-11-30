@@ -739,7 +739,14 @@
   .proposal{
     position:absolute;inset:0;z-index:1;
     display:none;
-    background:#f4f1ea;
+    /* 伦敦雨窗：照片做底，米白薄纱压在上面，保证正文可读 */
+    background:
+      linear-gradient(180deg,
+        rgba(244,241,234,.34),
+        rgba(244,241,234,.62) 40%,
+        rgba(244,241,234,.86) 100%),
+      url('assets/proposal/backdrop.webp') center center / cover no-repeat,
+      #f4f1ea;
     color:#1b1a17;
     overflow-y:auto;overflow-x:hidden;
     scrollbar-width:none;
@@ -753,200 +760,48 @@
   .chapter.proposal-mode #chapterBg{display:none}
   .chapter.intro-playing .chapter-bar{opacity:0;pointer-events:none}
 
-  /* 滚动时给 back / 序号留一点底，避免压在正文与跑马灯上 */
-  .proposal-mode .chapter-bar .back,
-  .proposal-mode .chapter-bar .chapter-index{
-    padding:6px 10px;
-    margin:-6px -10px;
-    border-radius:3px;
-    background:rgba(246,243,236,.92);
+  /* 滚动时给 back / 序号留一条渐隐底，避免压在正文上 */
+  .chapter.proposal-mode .chapter-bar{
+    background:linear-gradient(to bottom, rgba(250,248,242,.94) 42%, rgba(250,248,242,0));
   }
 
   .pr-page{
-    padding:0 clamp(18px,4.2vw,56px);
+    padding:clamp(60px,9vh,96px) clamp(18px,4.2vw,56px) clamp(40px,8vh,80px);
     font-family:'Inter','Segoe UI',system-ui,sans-serif;
   }
-  /* 第一屏：居中的刊头带 + 压在其上的照片 + 下方的说明 */
-  .pr-hero{
-    position:relative;
-    height:100svh;
-  }
-  .pr-hero .pr-marquee{
-    position:absolute;
-    left:0;right:0;top:50%;
-    transform:translateY(-50%);
+  /* 顶部拼贴：与 BARACUTA 同一版式 */
+  .pr-collage{
+    display:block;
+    width:min(92vw,1400px);
+    margin:0 auto;
+    filter:drop-shadow(0 22px 46px rgba(45,40,32,.38));
   }
 
-  /* 顶部：流动的文字（一条刊头带） */
-  .pr-marquee{
-    overflow:hidden;
-    border-top:1px solid rgba(27,26,23,.14);
-    border-bottom:1px solid rgba(27,26,23,.14);
-    padding:clamp(16px,2.6vh,26px) clamp(18px,4.2vw,56px);
-    margin-left:calc(-1 * clamp(18px,4.2vw,56px));
-    margin-right:calc(-1 * clamp(18px,4.2vw,56px));
-  }
-  .pr-track{
-    display:flex;width:max-content;
-    white-space:nowrap;
-    font-family:'Cormorant Garamond',Georgia,"Times New Roman",serif;
-    font-weight:500;
-    font-size:clamp(30px,5.4vw,82px);
-    line-height:1.08;
-    letter-spacing:.015em;
-    text-transform:uppercase;
-    will-change:transform;
-  }
-
-  .pr-head{
-    position:absolute;
-    left:0;right:0;
-    top:calc(50% + clamp(128px,18vh,184px));
-    max-width:56ch;
-  }
-  .pr-kicker{
-    position:absolute;
-    left:0;
-    top:clamp(96px,20vh,180px);
-    font-family:'Cormorant Garamond',Georgia,"Times New Roman",serif;
-    font-style:italic;
-    font-weight:400;
-    font-size:clamp(30px,4vw,62px);
-    line-height:1;
-    letter-spacing:.01em;
-    color:rgba(27,26,23,.7);
-  }
-  .pr-h1{
-    font-family:'Cormorant Garamond',Georgia,"Times New Roman",serif;
-    font-weight:500;
-    font-size:clamp(24px,2.6vw,36px);
-    line-height:1.15;
-    letter-spacing:.005em;
-  }
-  .pr-lead{
-    margin-top:8px;
-    font-family:'Inter','Segoe UI',system-ui,sans-serif;
-    font-size:clamp(12px,1.1vw,13px);
-    line-height:1.8;
-    letter-spacing:.002em;
-    color:rgba(27,26,23,.62);
-    max-width:46ch;
-  }
-
-  /* 论文正文：A4 页面逐页平铺 */
+  /* 论文逐页：与 BARACUTA 的 .bc-doc 同版式 */
   .pr-doc{
-    margin:clamp(20px,3.4vh,38px) auto 0;
-    max-width:min(100%,860px);
+    width:min(880px,86vw);
+    margin:clamp(44px,9vh,96px) auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(16px,2.2vw,26px);
   }
   .pr-doc-head{
-    display:flex;justify-content:space-between;gap:18px;
-    padding-bottom:10px;
-    border-bottom:1px solid rgba(27,26,23,.12);
+    display:flex;justify-content:space-between;gap:16px;
+    padding-bottom:4px;
     font-size:clamp(8px,1vw,10px);
-    letter-spacing:.18em;text-transform:uppercase;
-    color:rgba(27,26,23,.45);
-  }
-  .pr-doc-page{
-    margin:clamp(14px,2.4vh,24px) 0 0;
-    background:#fff;
-    box-shadow:0 1px 2px rgba(27,26,23,.06),0 16px 44px rgba(27,26,23,.08);
-    overflow:hidden;
-  }
-  .pr-doc-page img{display:block;width:100%;height:auto}
-  .pr-doc-dl{
-    margin-top:clamp(16px,2.6vh,26px);
-    font-size:clamp(9px,1vw,11px);
-    letter-spacing:.16em;text-transform:uppercase;
-    color:rgba(27,26,23,.55);
-  }
-  .pr-doc-dl a{
-    color:inherit;text-decoration:none;
-    padding-bottom:2px;
-    border-bottom:1px solid rgba(27,26,23,.3);
-    transition:opacity .3s ease;
-  }
-  .pr-doc-dl a:hover{opacity:.5}
-  .pr-meta{
-    margin-top:14px;
-    font-size:clamp(8px,1vw,10px);
-    letter-spacing:.18em;text-transform:uppercase;
-    color:rgba(27,26,23,.4);
-  }
-
-  .pr-foot{
-    display:flex;justify-content:space-between;gap:18px;
-    padding:clamp(16px,3vh,26px) 0 clamp(28px,6vh,52px);
-    font-size:clamp(8px,1vw,10px);
-    letter-spacing:.18em;text-transform:uppercase;
+    letter-spacing:.2em;text-transform:uppercase;
     color:rgba(27,26,23,.5);
   }
-
-  /* 开场：深色底 + 开花图 + 计数器 */
-  .pr-intro{
-    position:absolute;inset:0;z-index:5;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(14px,2.4vh,26px);
-    background:#131211;
-    overflow:hidden;
-  }
-  .pr-bloom-wrap{
-    position:relative;
-    width:min(42vw,640px);
-    aspect-ratio:16/9;
-  }
-  .pr-bloom{
-    position:absolute;inset:0;
-    width:100%;height:100%;
-    object-fit:cover;
+  .pr-doc-link{display:block}
+  .pr-doc img{
+    display:block;width:100%;
     border-radius:2px;
-    will-change:clip-path,transform;
-  }
-  .pr-count{
-    display:flex;
-    font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(34px,5vw,72px);
-    line-height:.86;
-    letter-spacing:-.02em;
-    color:#f2eee5;
-  }
-  .pr-digit{
-    position:relative;
-    width:.62em;height:1em;
-    overflow:hidden;
-  }
-  .pr-col-num{
-    position:absolute;left:0;top:0;width:100%;
-    display:flex;flex-direction:column;
-    will-change:transform;
-  }
-  .pr-col-num span{
-    height:1em;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .pr-intro-meta{
-    position:absolute;left:clamp(18px,4.2vw,56px);top:clamp(18px,4vh,40px);
-    font-size:clamp(8px,1vw,10px);
-    letter-spacing:.3em;text-transform:uppercase;
-    color:rgba(242,238,229,.42);
-  }
-  /* 开场结束后照片钉在跑马灯正中间，随内容滚动，不脱离页面 */
-  .pr-intro.is-pinned{
-    display:block;
-    background:transparent;
-    pointer-events:none;
-    z-index:6;
-  }
-  .pr-intro.is-pinned .pr-bloom-wrap{
-    position:absolute;
-    left:50%;
-    top:var(--pin-y,120px);
-    transform:translate(-50%,-50%);
+    background:#fff;
+    box-shadow:0 18px 46px rgba(70,60,45,.2);
   }
 
   @media (max-width:860px){
-    .pr-bloom-wrap{width:78vw}
-    .pr-doc{max-width:none}
-    .pr-foot{flex-direction:column;gap:8px}
+    .pr-doc{width:min(880px,92vw)}
   }
 
   /* 房间里的空气感：缓慢移动的柔光 */
@@ -1204,62 +1059,20 @@
       </div>
     </div>
 
-    <!-- Study Proposal：极简单页 + GSAP 开场动画 -->
+    <!-- Study Proposal：顶部拼贴 + 论文逐页（与 BARACUTA 同版式） -->
     <div class="proposal" id="proposalView" aria-label="Study Proposal">
       <div class="pr-page">
-        <div class="pr-hero">
-          <p class="pr-kicker pr-reveal">Study Proposal</p>
-          <div class="pr-marquee pr-reveal" aria-hidden="true">
-            <div class="pr-track" id="prTrackA"><span>Gen Z — Secondhand luxury — Brand value — Circular consumption — </span><span>Gen Z — Secondhand luxury — Brand value — Circular consumption — </span></div>
-          </div>
+        <img class="pr-collage" src="assets/proposal/hero.webp" alt="Collage of luxury brand wordmarks — Louis Vuitton, Givenchy, Dior, Rolls Royce, Saint Laurent, Chanel, Loewe, Cartier, Gucci, Fendi, Balenciaga and Tory Burch — printed on torn paper">
 
-          <header class="pr-head pr-reveal">
-            <h1 class="pr-h1">Luxury Consumption Among Chinese Gen Z Women</h1>
-            <p class="pr-lead">Motivations for secondhand purchases and differences in brand value identification across channels — a mixed-method study of why new products at retail counters hold less appeal, and how boutiques and secondhand channels shape the way these consumers identify with a brand.</p>
-            <p class="pr-meta">Xinyang Yue · Strategic Fashion Management, LCF · 2026</p>
-          </header>
-        </div>
-
-        <div class="pr-doc pr-reveal">
-          <div class="pr-doc-head">
-            <span>Study Proposal — Xinyang Yue</span>
-            <span>2 pages · 2026</span>
-          </div>
-          <figure class="pr-doc-page">
+        <div class="pr-doc">
+          <div class="pr-doc-head"><span>Study Proposal — Xinyang Yue</span><span>2 pages · 2026</span></div>
+          <a class="pr-doc-link" href="assets/proposal/study-proposal.pdf" target="_blank" rel="noopener">
             <img src="assets/proposal/page-01.webp" alt="Study proposal page 1 — Rationale, and Aims and Objectives">
-          </figure>
-          <figure class="pr-doc-page">
+          </a>
+          <a class="pr-doc-link" href="assets/proposal/study-proposal.pdf" target="_blank" rel="noopener">
             <img src="assets/proposal/page-02.webp" alt="Study proposal page 2 — Research Methodology, Contributions and Implications, Plan, References" loading="lazy">
-          </figure>
-          <p class="pr-doc-dl">
-            <a href="assets/proposal/study-proposal.pdf" target="_blank" rel="noopener">Open the full proposal (PDF)</a>
-          </p>
+          </a>
         </div>
-
-        <footer class="pr-foot pr-reveal">
-          <span>Contact — lov_1017@qq.com</span>
-          <span>© 2026 Xinyang</span>
-        </footer>
-      </div>
-
-      <div class="pr-intro" id="prIntro">
-        <div class="pr-bloom-wrap">
-          <img class="pr-bloom" src="assets/proposal-hero.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-02.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-03.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-04.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-05.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-06.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-07.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-08.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-09.webp" alt="">
-          <img class="pr-bloom" src="assets/proposal-10.webp" alt="">
-        </div>
-        <div class="pr-count" aria-hidden="true">
-          <span class="pr-digit"><span class="pr-col-num" id="prTens"></span></span>
-          <span class="pr-digit"><span class="pr-col-num" id="prOnes"></span></span>
-        </div>
-        <div class="pr-intro-meta">Loading — Study Proposal</div>
       </div>
     </div>
 
@@ -1538,14 +1351,6 @@
   const msTitle     = document.querySelector('.ms-title');
   const msTitleL    = msTitle.querySelector('span');
   const msTitleR    = msTitle.querySelector('em');
-  const proposalView = document.getElementById('proposalView');
-  const prIntro    = document.getElementById('prIntro');
-  const prPage     = proposalView.querySelector('.pr-page');
-  const prBlooms   = proposalView.querySelectorAll('.pr-bloom');
-  const prTens     = document.getElementById('prTens');
-  const prOnes     = document.getElementById('prOnes');
-  const prTrackA   = document.getElementById('prTrackA');
-  const prTrackB   = document.getElementById('prTrackB');
   const stage      = document.getElementById('stage');
   const counter    = document.getElementById('counter');
   const fanHint    = document.getElementById('fanHint');
@@ -1835,7 +1640,6 @@
     chapter.classList.toggle('proposal-mode', view === 'proposal');
     chapter.classList.toggle('baracuta-mode', key === 'baracuta');
     if (view === 'myself') msReset();
-    if (view === 'proposal') playProposal();
     const bg = CHAPTERS[key].bg;
     if (bg) {
       if (chapterBgImg.getAttribute('src') !== bg) chapterBgImg.src = bg;
@@ -1937,141 +1741,9 @@
   if (msSlot.complete) msUpdate();
   else msSlot.addEventListener('load', msUpdate);
 
-  /* ---------- Study Proposal：GSAP 开场 + 无限跑马灯 ---------- */
-  let proposalTl = null;
-  let marqueeTweens = [];
-
-  [prTens, prOnes].forEach(function (col) {
-    for (let d = 0; d < 10; d++) {
-      const s = document.createElement('span');
-      s.textContent = d;
-      col.appendChild(s);
-    }
-  });
-
-  function setDigits(v) {
-    prTens.style.transform = 'translateY(' + (-Math.floor(v / 10) * 10) + '%)';
-    prOnes.style.transform = 'translateY(' + (-(v % 10) * 10) + '%)';
-  }
-  setDigits(0);
-
-  function stopProposal() {
-    if (proposalTl) { proposalTl.kill(); proposalTl = null; }
-    marqueeTweens.forEach(function (t) { t.kill(); });
-    marqueeTweens = [];
-    chapter.classList.remove('intro-playing');
-    proposalView.classList.remove('is-locked');
-    prIntro.classList.remove('is-pinned');
-    prIntro.style.removeProperty('--pin-y');
-    prIntro.style.display = 'none';
-    gsap.set(prPage, { clearProps: 'transform' });
-    const wrap = prBlooms[0].parentNode;
-    gsap.set(wrap, { clearProps: 'transform' });
-    wrap.style.width = '';
-  }
-
-  function playProposal() {
-    stopProposal();
-    gsap.set(prTrackA, { xPercent: 0 });
-    if (prTrackB) gsap.set(prTrackB, { xPercent: 0 });
-
-    if (reduce) {                       // 系统开了“减少动效”，直接给成品
-      prIntro.style.display = 'none';
-      gsap.set('.pr-reveal', { clearProps: 'all' });
-      return;
-    }
-
-    prIntro.style.display = 'flex';
-    proposalView.classList.add('is-locked');
-    chapter.classList.add('intro-playing');
-    // 重进时清掉上一轮留下的内联样式，保证开场从黑底重新开始
-    gsap.set(prBlooms, { clearProps: 'all' });
-    gsap.set(['.pr-count', '.pr-intro-meta'], { clearProps: 'opacity,visibility' });
-    gsap.set(prIntro, { backgroundColor: 'rgba(19,18,17,1)' });
-    const counterVal = { v: 0 };
-    setDigits(0);
-
-    // 终点：流动文字的正中（相对滚动内容定位，照片会跟着跑马灯一起滚走）
-    const prWrap = prBlooms[0].parentNode;
-    const narrow = window.innerWidth <= 860;
-    const floatW = Math.min(window.innerWidth * (narrow ? .62 : .30), narrow ? 300 : 480);
-    proposalView.scrollTop = 0;
-    const pRect = proposalView.getBoundingClientRect();
-    const mRect = document.querySelector('.pr-marquee').getBoundingClientRect();
-    const pinX = mRect.left + mRect.width / 2 - pRect.left;
-    const pinY = mRect.top + mRect.height / 2 - pRect.top;
-    const wr = prWrap.getBoundingClientRect();
-    const floatDx = pinX - (wr.left - pRect.left + wr.width / 2);
-    const floatDy = pinY - (wr.top - pRect.top + wr.height / 2);
-    const floatScale = floatW / wr.width;
-
-    // 量完再把页面压到下方，开始“升起”动画
-    gsap.set(prPage, { y: '100vh' });
-
-    // 自定义缓动：开花用五次幂收尾
-    const easeBloom = function (p) { return 1 - Math.pow(1 - p, 5); };
-
-    proposalTl = gsap.timeline({
-      onComplete: function () {
-        // 开场结束后照片钉在跑马灯正中间，随页面内容一起滚动
-        prWrap.style.width = floatW + 'px';
-        prIntro.style.setProperty('--pin-y', pinY + 'px');
-        gsap.set(prWrap, { clearProps: 'transform' });
-        prIntro.classList.add('is-pinned');
-        proposalView.classList.remove('is-locked');
-        chapter.classList.remove('intro-playing');
-      }
-    });
-
-    // 1. 十张风景图依次从中心点向外“开花”，一张叠一张
-    prBlooms.forEach(function (img, i) {
-      proposalTl.fromTo(img,
-        { clipPath: 'circle(0% at 50% 50%)', scale: 1.16 },
-        { clipPath: 'circle(150% at 50% 50%)', scale: 1, duration: .5, ease: easeBloom },
-        i * .2);
-    });
-
-    proposalTl
-      // 2. 两位数计数器 00 → 99（数字列垂直位移），与十张开花同步
-      .to(counterVal, {
-        v: 99, duration: 2.2, ease: 'power2.inOut', snap: { v: 1 },
-        onUpdate: function () { setDigits(counterVal.v); }
-      }, 0.05)
-      // 3. 深色底淡出，页面从下方升起，跑马灯文字从照片背后穿过
-      .to(prIntro, { backgroundColor: 'rgba(19,18,17,0)', duration: .55, ease: 'none' }, 2.3)
-      .to(['.pr-count', '.pr-intro-meta'], { autoAlpha: 0, duration: .3, ease: 'none' }, 2.3)
-      .to(prPage, { y: '0vh', duration: 1.5, ease: 'power3.out' }, 2.3)
-      // 4. 页面元素依次从底部淡入升起
-      .fromTo('.pr-reveal',
-        { y: 46, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: .5, stagger: .035, ease: 'power3.out' }, 2.6)
-      // 5. 只留最后一张照片，以自身中心收小并平移，正好停在刊头带正中
-      .set(Array.prototype.slice.call(prBlooms, 0, -1), { autoAlpha: 0 }, 3.45)
-      .set(prBlooms[prBlooms.length - 1], { boxShadow: '0 26px 60px rgba(0,0,0,.28)' }, 3.45)
-      .to(prWrap, {
-        x: floatDx, y: floatDy, scale: floatScale,
-        duration: .9, ease: 'power2.inOut', transformOrigin: '50% 50%'
-      }, 3.5);
-
-    // 无限跑马灯：内容复制两份，位移 -50% 无缝循环
-    marqueeTweens.push(
-      gsap.to(prTrackA, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 })
-    );
-    if (prTrackB) {
-      marqueeTweens.push(
-        gsap.fromTo(prTrackB, { xPercent: -50 }, { xPercent: 0, duration: 28, ease: 'none', repeat: -1 })
-      );
-    }
-  }
-
-  // 开场层点击可跳过
-  prIntro.addEventListener('click', function () {
-    if (!proposalTl) return;
-    proposalTl.progress(1);
-  });
+  /* ---------- Study Proposal：静态版式，无开场动画 ---------- */
 
   function closeChapter() {
-    stopProposal();
     chapter.classList.remove('proposal-mode');
     chapter.classList.remove('baracuta-mode');
     chapter.classList.remove('open');
