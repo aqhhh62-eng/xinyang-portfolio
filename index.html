@@ -772,7 +772,7 @@
   /* 顶部拼贴：与 BARACUTA 同一版式 */
   .pr-collage{
     display:block;
-    width:min(92vw,1400px);
+    width:min(82vw,1200px);
     margin:0 auto;
     filter:drop-shadow(0 22px 46px rgba(45,40,32,.38));
   }
@@ -1179,7 +1179,6 @@
     moved = false;
     startY = e.clientY;
     pull.setPointerCapture(e.pointerId);
-    hint.classList.add('hide');
     gateZoom.classList.remove('idle');   // 交互时停掉待机呼吸，避免和拉力叠加
   });
 
@@ -1285,9 +1284,8 @@
     }, 1900);
   }
 
-  /* ---------- 提示 ---------- */
-  setTimeout(function () { if (!entered) hint.classList.add('in'); }, 2400);
-  pull.addEventListener('pointerenter', function () { hint.classList.add('hide'); });
+  /* ---------- 提示：门口常驻显示 ---------- */
+  hint.classList.add('in');
 
   /* ---------- 房间里的轻微视差 ---------- */
   const roomParallax = room.querySelector('.parallax');
